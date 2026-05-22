@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anfibios, Reptiles, Peces y Aves - Enciclopedia Interactiva</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="contenedor-encarta">
+        
+        <header class="barra-superior">
+            <div class="controles-navegacion">
+                <button class="btn-circular home" onclick="volverAlInicio()" title="Inicio">🏠</button>
+                <button class="btn-circular atras" onclick="irAlAnimalAnterior()" title="Anterior">⬅️</button>
+            </div>
+            
+            <div class="caja-buscar">
+                <span>Buscar</span>
+                <input type="text" id="buscador" onkeyup="filtrarAnimales()" placeholder="Ej. Ajolote...">
+            </div>
+            
+            <div class="logo-encarta">Animal <span>Pedia</span></div>
+        </header>
+
+        <div class="cuerpo-enciclopedia">
+            
+            <nav class="menu-lateral izquierdo">
+                <button class="btn-categoria" onclick="mostrarCategoria('anfibios')">
+                    <span class="icono">🐸</span> Los Anfibios
+                </button>
+                <button class="btn-categoria" onclick="mostrarCategoria('reptiles')">
+                    <span class="icono">🦎</span> Los Reptiles
+                </button>
+                <button class="btn-categoria" onclick="mostrarCategoria('peces')">
+                    <span class="icono">🐟</span> Los Peces
+                </button>
+                <button class="btn-categoria" onclick="mostrarCategoria('aves')">
+                    <span class="icono">🦅</span> Las Aves
+                </button>
+                
+                <button class="btn-categoria juego" onclick="abrirZonaJuegos()" style="border-color: #ff9800; color: #e65100; box-shadow: 0 4px 0 #ff9800; margin-top: 15px;">
+                    <span class="icono">🎮</span> Juega y aprende
+                </button>
+		        <button class="btn-categoria juego" onclick="abrirMemorama()">
+    		    <span class="icono">🃏</span> Memorama
+		        </button>
+                <button class="btn-categoria" onclick="iniciarJuegoRelacion()">
+                    <span class="icono">🔗</span> Une los animales
+                </button>
+
+            </nav>
+
+            <main class="pantalla-contenido" id="zona-pantalla">
+                
+                <div id="pantalla-inicio" class="tarjeta-animal" style="text-align: center; padding: 40px; display: block;">
+                    <h1>Animalpedia: Anfibios, reptiles, peces y aves 🐾</h1>
+                    <p>Selecciona una categoría a la izquierda para comenzar tu aventura.</p>
+                </div>
+
+<div id="contenedor-animales-dinamico" style="display:none; width:100%;">
+
+    <!-- FICHA DEL ANIMAL -->
+<div class="tarjeta-animal" id="contenido-animal">
+
+    <h1 id="animal-titulo">Cargando...</h1>
+    <p class="significado-nombre" id="animal-sub">
+        Por favor, selecciona una especie.
+    </p>
+
+    <div class="bloque-presentacion">
+
+        <div class="contenedor-multimedia">
+            <div class="marco-visual">
+                <img id="animal-imagen" src="" alt="Ilustración" class="imagen-ilustrada">
+
+                <video id="animal-video"
+                       src=""
+                       autoplay
+                       loop
+                       muted
+                       class="video-pantalla"
+                       style="display:none;">
+                </video>
+            </div>
+
+            <div class="controles-audio">
+                <button class="btn-audio" onclick="reproducirSonido()">
+                    🔊 Escuchar Sonido
+                </button>
+
+                <audio id="animal-audio" src=""></audio>
+            </div>
+        </div>
+
+        <div class="ficha-tecnica">
+            <h3>FICHA TÉCNICA</h3>
+            <ul>
+                <li><strong>Nombre común:</strong> <span id="ft-comun">-</span></li>
+                <li><strong>Nombre científico:</strong> <span id="ft-cientifico">-</span></li>
+                <li><strong>Tipo de animal:</strong> <span id="ft-tipo">-</span></li>
+                <li><strong>Alimentación:</strong> <span id="ft-dieta">-</span></li>
+                <li><strong>Dónde vive:</strong> <span id="ft-habitat">-</span></li>
+                <li><strong>Tamaño:</strong> <span id="ft-tamano">-</span></li>
+                <li><strong>Peso:</strong> <span id="ft-peso">-</span></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- DATO CURIOSO DENTRO DE LA FICHA -->
+    <div class="dato-curioso">
+        <h4>Dato curioso</h4>
+        <p id="animal-curioso"></p>
+    </div>
+
+    <!-- INFORMACIÓN -->
+    <div class="descripcion-animal">
+    <h4>📚 INFORMACIÓN</h4>
+    <p id="animal-informacion">-</p>
+</div>
+
+</div> <!-- cierre tarjeta-animal -->
+
+</div> <!-- cierre contenido-animal -->
+
+
+<!-- JUEGO -->
+<div id="contenedor-relacion">
+
+    <h1>¡Desafío: Une las especies!</h1>
+
+    <div class="zona-juego">
+        <div id="columna-animales"></div>
+        <div id="columna-caracteristicas"></div>
+    </div>
+
+</div>
+
+<!-- SOPA DE LETRAS -->
+<div id="contenedor-juegos-dinamico" style="display: none; width: 100%;">
+    <div class="tarjeta-animal">
+
+        <h1>Pequeños exploradores: Sopa de letras</h1>
+        <p class="significado-nombre">
+            Encuentra las palabras ocultas de tu libro haciendo clic en las letras.
+        </p>
+
+        <div class="contenedor-sopa">
+
+            <div class="cuadrilla-sopa" id="tablero-sopa"></div>
+
+            <div class="seccion-palabras">
+                <h3>Palabras a buscar:</h3>
+                <ul class="lista-palabras-buscar" id="lista-palabras-juego"></ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MEMORAMA -->
+<div id="contenedor-memorama" style="display: none; width: 100%;">
+    <div class="tarjeta-animal">
+
+        <h1>¡Memorama Animal!</h1>
+        <p class="significado-nombre">
+            Encuentra las parejas de tus especies favoritas.
+        </p>
+
+        <div class="contenedor-sopa" style="justify-content: center;">
+            <div class="tablero-memorama" id="tablero-memorama"></div>
+        </div>
+
+    </div>
+</div>
+</main>
+            <nav class="menu-lateral derecho">
+                <h3>ESPECIES</h3>
+                <div class="lista-especies" id="lista-especies">
+                </div>
+            </nav>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

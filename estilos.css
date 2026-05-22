@@ -1,0 +1,697 @@
+/* ==========================================================================
+   VARIABLES Y CONFIGURACIÓN GENERAL (Estilo Encarta Retro)
+   ========================================================================== */
+:root {
+    --verde-encarta: #00b300;
+    --verde-brillante: #70db14;
+    --naranja-claro: #ffb732;
+    --naranja-oscuro: #ff8000;
+    --azul-botones: #0099ff;
+    --blanco-transparente: rgba(255, 255, 255, 0.9);
+    --fuente-enciclopedia: 'Baloo 2', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--fuente-enciclopedia);
+}
+
+body {
+    background: radial-gradient(circle, var(--naranja-claro) 0%, var(--naranja-oscuro) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   CONTENEDOR VENTANA PRINCIPAL
+   ========================================================================== */
+.contenedor-encarta {
+    width: 100%;
+    max-width: 1150px;
+    height: 700px;
+    background-color: #fff;
+    border: 4px solid #fff;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR (HERRAMIENTAS DE NAVEGACIÓN)
+   ========================================================================== */
+.barra-superior {
+    background-color: var(--verde-encarta);
+    border-bottom: 5px solid var(--verde-brillante);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+}
+
+.controles-navegacion {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-circular {
+    background: white;
+    border: 3px solid var(--verde-brillante);
+    font-size: 1.3rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.btn-circular:hover {
+    transform: scale(1.1);
+    background-color: #f0f0f0;
+}
+
+.btn-circular:active {
+    transform: scale(0.95);
+}
+
+.caja-buscar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.caja-buscar input {
+    padding: 6px 18px;
+    border-radius: 20px;
+    border: 3px solid var(--verde-brillante);
+    outline: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    width: 280px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo-encarta {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo-encarta span {
+    color: var(--verde-brillante);
+    font-weight: 900;
+}
+
+/* ==========================================================================
+   CUERPO GENERAL Y MENÚS LATERALES
+   ========================================================================== */
+.cuerpo-enciclopedia {
+    flex: 1;
+    display: flex;
+    background: linear-gradient(135deg, #fff9c4 0%, #ffcc80 100%);
+    overflow: hidden;
+}
+
+.menu-lateral {
+    width: 230px;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(5px);
+}
+
+.menu-lateral.izquierdo {
+    border-right: 3px solid rgba(255, 128, 0, 0.2);
+}
+
+.menu-lateral.derecho {
+    border-left: 3px solid rgba(255, 128, 0, 0.2);
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.menu-lateral h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #e65100;
+    text-align: center;
+    border-bottom: 3px dashed var(--naranja-claro);
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   BOTONES INTERACTIVOS (Categorías y Especies)
+   ========================================================================== */
+.btn-categoria {
+    background: white;
+    border: 3px solid var(--verde-encarta);
+    padding: 10px 14px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1b5e20;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 0 var(--verde-encarta);
+    transition: all 0.1s ease;
+}
+
+.btn-categoria:hover {
+    background-color: var(--verde-brillante);
+    color: white;
+    border-color: var(--verde-encarta);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--verde-encarta);
+}
+
+.btn-categoria.activo {
+    background-color: var(--verde-encarta);
+    color: white;
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.lista-especies {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 5px;
+}
+
+.lista-especies::-webkit-scrollbar, .pantalla-contenido::-webkit-scrollbar {
+    width: 8px;
+}
+.lista-especies::-webkit-scrollbar-thumb, .pantalla-contenido::-webkit-scrollbar-thumb {
+    background: var(--naranja-claro);
+    border-radius: 10px;
+}
+
+.btn-especie {
+    background: white;
+    border: 3px solid var(--naranja-oscuro);
+    padding: 8px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #e65100;
+    text-align: left;
+    box-shadow: 0 4px 0 var(--naranja-oscuro);
+    transition: all 0.1s;
+}
+
+.btn-especie:hover {
+    background-color: var(--naranja-claro);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--naranja-oscuro);
+}
+
+.btn-especie:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   PANTALLA CENTRAL DE CONTENIDO
+   ========================================================================== */
+.pantalla-contenido {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.tarjeta-animal h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #2e7d32;
+    text-shadow: 1px 1px 0px white;
+    line-height: 1.1;
+}
+
+.significado-nombre {
+    color: #555;
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.bloque-presentacion {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   BLOQUE MULTIMEDIA (IMÁGENES Y VIDEOS)
+   ========================================================================== */
+.contenedor-multimedia {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 260px;
+}
+
+.marco-visual {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    border-radius: 18px;
+    border: 5px solid white;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    overflow: hidden;
+    background-color: #000;
+}
+
+.imagen-ilustrada, .video-pantalla {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.btn-audio {
+    background-color: #fff176;
+    border: 3px solid #fbc02d;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #5d4037;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #fbc02d;
+    transition: all 0.1s;
+    width: 100%;
+    text-align: center;
+}
+
+.btn-audio:hover {
+    background-color: #fff59d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #fbc02d;
+}
+
+.btn-audio:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   FICHA TÉCNICA
+   ========================================================================== */
+.ficha-tecnica {
+    flex: 1;
+    background-color: var(--blanco-transparente);
+    border: 4px solid var(--verde-encarta);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+.ficha-tecnica h3 {
+    color: var(--verde-encarta);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    border-bottom: 3px dashed var(--verde-brillante);
+    padding-bottom: 4px;
+}
+
+.ficha-tecnica ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+}
+
+.ficha-tecnica li {
+    font-size: 1.05rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.ficha-tecnica li strong {
+    color: #1b5e20;
+    font-weight: 800;
+}
+
+.dato-curioso {
+    background-color: #fffde7;
+    border: 3px solid #fbc02d;
+    border-left: 10px solid #fbc02d;
+    padding: 16px;
+    border-radius: 12px 24px 24px 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    margin-top: 15px;
+}
+
+.dato-curioso h4 {
+    color: #f57f17;
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.dato-curioso p {
+    color: #5d4037;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   ZONA JUEGOS DE LA SOPA DE LETRAS
+   ========================================================================== */
+.contenedor-sopa {
+    display: flex;
+    gap: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    border: 4px solid var(--naranja-oscuro);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.cuadrilla-sopa {
+    display: grid;
+    grid-template-columns: repeat(14, 30px);
+    gap: 4px;
+    background-color: #ffe0b2;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.celda-letra {
+    width: 30px;
+    height: 30px;
+    background-color: white;
+    border: 2px solid var(--naranja-claro);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #333;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.1s;
+}
+
+.celda-letra:hover {
+    background-color: #fff9c4;
+    transform: scale(1.1);
+}
+
+.celda-letra.seleccionada {
+    background-color: var(--verde-brillante);
+    color: white;
+    border-color: var(--verde-encarta);
+}
+
+.seccion-palabras {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.seccion-palabras h3 {
+    color: var(--naranja-oscuro);
+    border-bottom: 2px dashed var(--naranja-claro);
+    padding-bottom: 4px;
+}
+
+.lista-palabras-buscar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    list-style: none;
+}
+
+.lista-palabras-buscar li {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #5d4037;
+    background-color: #fffde7;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border-left: 4px solid #fbc02d;
+}
+/* ==========================================================================
+   NUEVA PANTALLA DE INICIO (Menú principal)
+   ========================================================================== */
+#pantalla-inicio {
+    display: none; /* Se controla desde el JS */
+    background: white;
+    border: 4px solid var(--naranja-oscuro);
+    border-radius: 20px;
+    padding: 50px;
+    margin: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 800px;
+}
+
+#pantalla-inicio h1 {
+    color: var(--naranja-oscuro);
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+#pantalla-inicio p {
+    font-size: 1.5rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+/* Asegura que el menú siempre esté por encima de todo */
+.menu-lateral {
+    position: relative;
+    z-index: 10; 
+}
+
+/* Asegura que la pantalla de inicio no bloquee los clics */
+#pantalla-inicio {
+    pointer-events: none; /* Permite hacer clic "a través" de él si fuera necesario */
+}
+
+.tablero-memorama {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 20px;
+}
+
+.carta {
+    width: 100px;
+    height: 120px;
+    background: #ff8000;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+}
+
+.carta.volteada { background: white; border: 2px solid #ff8000; 
+
+}
+/* =====================================================
+   MEMORAMA CORREGIDO
+===================================================== */
+
+#contenedor-memorama {
+    display: none; /* Inicia oculto */
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+}
+
+#contenedor-memorama .tarjeta-animal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 500px;
+    padding: 20px;
+}
+
+#contenedor-memorama h1 {
+    font-size: 2.3rem;
+    color: var(--naranja-oscuro);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.tablero-memorama {
+    display: grid;
+    grid-template-columns: repeat(4, 120px);
+    gap: 20px;
+    justify-content: center;
+    align-content: center;
+}
+
+.carta {
+    width: 120px;
+    height: 140px;
+    background: #ff8000;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 0 #cc6600;
+}
+
+.carta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.carta:hover {
+    transform: translateY(-4px);
+}
+
+.carta.volteada {
+    background: white;
+    border: 3px solid #ff8000;
+}
+.btn-juego-relacion {
+    background: white;
+    border: 3px solid #ff8000;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 800;
+    width: 200px;
+    transition: all 0.2s;
+}
+
+.btn-juego-relacion.seleccionado {
+    background: #ffb732;
+    color: white;
+}
+
+.caja-caracteristica {
+    background: #fffde7;
+    border: 3px solid #fbc02d;
+    padding: 12px 20px;
+    border-radius: 12px;
+    width: 300px;
+    cursor: pointer;
+    font-weight: 600;
+}/* ==========================================================================
+   ESTILOS PARA EL JUEGO DE RELACIÓN (UNIR ESPECIES)
+   ========================================================================== */
+
+#contenedor-relacion {
+    display: none;
+    position: relative;
+    z-index: 100;
+
+    width: 100%;
+    min-height: 500px;
+
+    padding: 20px;
+    background: white;
+    border: 4px solid var(--naranja-oscuro);
+    border-radius: 20px;
+
+    overflow: visible;
+}
+
+/* Las dos columnas del juego */
+#contenedor-relacion .zona-juego {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+/* columnas */
+#columna-animales,
+#columna-caracteristicas {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+}
+
+.btn-juego-relacion {
+    background: white;
+    border: 3px solid var(--naranja-oscuro);
+    padding: 12px 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #e65100;
+    text-align: center;
+    box-shadow: 0 4px 0 var(--naranja-oscuro);
+    transition: all 0.1s;
+}
+
+.btn-juego-relacion:hover {
+    background-color: var(--naranja-claro);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--naranja-oscuro);
+}
+
+.btn-juego-relacion.seleccionado {
+    background-color: var(--verde-brillante) !important;
+    color: white;
+    border-color: var(--verde-encarta);
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.caja-caracteristica {
+    background: #fffde7;
+    border: 3px solid #fbc02d;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #5d4037;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.caja-caracteristica:hover {
+    background-color: #fff9c4;
+}
